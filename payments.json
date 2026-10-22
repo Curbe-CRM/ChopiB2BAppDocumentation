@@ -6,6 +6,108 @@
     "version": "1.0"
   },
   "paths": {
+    "/api/v1/additional-portfolio-information/create-or-update": {
+      "post": {
+        "tags": [
+          "AdditionalPortfolioInformation"
+        ],
+        "summary": "Additional portfolio information",
+        "description": "Generate additional portfolio information associated with a client, such as total advances, total overdue checks, total overdue amount, total not yet due, portfolio balance, insured balance, etc.\r\nThis information will be used to show in portfolio customer information",
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.AdditionalPortfolioInformation"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.AdditionalPortfolioInformation"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.AdditionalPortfolioInformation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/additional-portfolio-information/change-state": {
+      "patch": {
+        "tags": [
+          "AdditionalPortfolioInformation"
+        ],
+        "summary": "Enable or disable additional customer portfolio information",
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.ChangeStateRequestCustomer"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.ChangeStateRequestCustomer"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.ChangeStateRequestCustomer"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/additional-portfolio-information/get-by-customer-id/{customerId}": {
+      "get": {
+        "tags": [
+          "AdditionalPortfolioInformation"
+        ],
+        "summary": "Retrieve portfolio information for a specific client",
+        "parameters": [
+          {
+            "name": "customerId",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "active",
+            "in": "query",
+            "description": "",
+            "style": "form",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
     "/api/v1/company-account/create": {
       "post": {
         "tags": [
@@ -313,6 +415,365 @@
           "PaymentMethod"
         ],
         "summary": "Retrieves all payment methods associated with the authenticated company.",
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/portfolio/create": {
+      "post": {
+        "tags": [
+          "Portfolio"
+        ],
+        "summary": "Create customer invoices; you can attach the installments for each invoice, if applicable.",
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Portfolio"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Portfolio"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Portfolio"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/portfolio/create-all": {
+      "post": {
+        "tags": [
+          "Portfolio"
+        ],
+        "summary": "Creates multiple portfolios for customers. If deleteFirst is true, it will delete existing portfolios for each customer before adding the new ones.",
+        "parameters": [
+          {
+            "name": "delete_first",
+            "in": "query",
+            "description": "Indicates whether to delete existing portfolios for each customer before adding the new ones.",
+            "style": "form",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The list of portfolios to create.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Portfolio"
+                }
+              }
+            },
+            "text/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Portfolio"
+                }
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Portfolio"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/portfolio/update/{code}": {
+      "put": {
+        "tags": [
+          "Portfolio"
+        ],
+        "summary": "Updates an existing portfolio for a customer based on the provided code. The request body should contain the updated portfolio details.",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "description": "The code of the portfolio to update.",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The updated portfolio details.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Portfolio"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Portfolio"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Portfolio"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/portfolio/all": {
+      "get": {
+        "tags": [
+          "Portfolio"
+        ],
+        "summary": "Retrieves all portfolios associated with the authenticated company.",
+        "parameters": [
+          {
+            "name": "size",
+            "in": "query",
+            "description": "The number of items to return per page. If not specified, the default value is 10.",
+            "style": "form",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "The page number to return. If not specified, the default value is 1.",
+            "style": "form",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "active",
+            "in": "query",
+            "description": "Indicates whether to retrieve only active portfolios.",
+            "style": "form",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/portfolio/change-state": {
+      "patch": {
+        "tags": [
+          "Portfolio"
+        ],
+        "summary": "Change the state of a portfolio (active/inactive) for a customer.",
+        "requestBody": {
+          "description": "The request containing the portfolio code and new state.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.ChangeStateRequestCustomer"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.ChangeStateRequestCustomer"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.ChangeStateRequestCustomer"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/portfolio-installment/create": {
+      "post": {
+        "tags": [
+          "PortfolioInstallment"
+        ],
+        "summary": "Creates a new portfolio installment.",
+        "requestBody": {
+          "description": "The portfolio installment details.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.PortfolioInstallment"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.PortfolioInstallment"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.PortfolioInstallment"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/portfolio-installment/update": {
+      "put": {
+        "tags": [
+          "PortfolioInstallment"
+        ],
+        "summary": "Updates an existing portfolio installment.",
+        "requestBody": {
+          "description": "The updated portfolio installment details using its id.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.PortfolioInstallment"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.PortfolioInstallment"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.PortfolioInstallment"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/portfolio-installment/change-state": {
+      "patch": {
+        "tags": [
+          "PortfolioInstallment"
+        ],
+        "summary": "Changes the state of a portfolio installment (active/inactive).",
+        "requestBody": {
+          "description": "The request containing the portfolio installment ID and the new state (true or false).",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.ChangeStateRequestCustomer"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.ChangeStateRequestCustomer"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.ChangeStateRequestCustomer"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/portfolio-installment/get-by-portfolio-id/{portfolioId}": {
+      "get": {
+        "tags": [
+          "PortfolioInstallment"
+        ],
+        "summary": "Retrieves all portfolio installments associated with a specific portfolio.",
+        "parameters": [
+          {
+            "name": "portfolioId",
+            "in": "path",
+            "description": "The ID of the portfolio for which to retrieve installments.",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/portfolio-installment/get-by-voucher-number/{voucherNumber}": {
+      "get": {
+        "tags": [
+          "PortfolioInstallment"
+        ],
+        "summary": "Retrieves all portfolio installments associated with a specific portfolio.",
+        "parameters": [
+          {
+            "name": "voucherNumber",
+            "in": "path",
+            "description": "The voucher number of the portfolio for which to retrieve installments.",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Success"
@@ -838,6 +1299,160 @@
         },
         "additionalProperties": false
       },
+      "APIGateway.Domain.Models.Config.EquivalenceDatum": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "companyId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "microserviceId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tableId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "dataTypeId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "systemValue": {
+            "type": "string",
+            "nullable": true
+          },
+          "jsonMongoIdentifier": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Config.Establishment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "companyId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "establishmentTypeId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "locationId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "ownershipType": {
+            "type": "string"
+          },
+          "company": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.Company"
+          },
+          "location": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.Location"
+          },
+          "systemValue": {
+            "type": "string",
+            "nullable": true
+          },
+          "systemValueType": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "parentId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "emails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "phones": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "establishmentEmails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.EstablishmentEmail"
+            },
+            "nullable": true
+          },
+          "establishmentPhones": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.EstablishmentPhone"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Config.EstablishmentEmail": {
+        "type": "object",
+        "properties": {
+          "establishmentId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Config.EstablishmentPhone": {
+        "type": "object",
+        "properties": {
+          "establishmentId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "APIGateway.Domain.Models.Config.File": {
         "type": "object",
         "properties": {
@@ -961,6 +1576,56 @@
         },
         "additionalProperties": false
       },
+      "APIGateway.Domain.Models.Config.IncomeSource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "companyId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "systemValue": {
+            "type": "string",
+            "nullable": true
+          },
+          "systemValueType": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "APIGateway.Domain.Models.Config.Location": {
         "type": "object",
         "properties": {
@@ -1029,6 +1694,131 @@
             "type": "string",
             "format": "uuid",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Config.MaritalStatus": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "systemValue": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Config.MicroserviceChannel": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "companyId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "microserviceId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "company": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.Company"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Config.MicroserviceOrigin": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "companyId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "microserviceId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "company": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.Company"
           }
         },
         "additionalProperties": false
@@ -1413,6 +2203,56 @@
         },
         "additionalProperties": false
       },
+      "APIGateway.Domain.Models.Config.TransportType": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "companyId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "active": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "systemValue": {
+            "type": "string",
+            "nullable": true
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "company": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.Company"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Esta tabla contiene los tipos de transporte para ordenes o pedidos, por ejemplo transporte en ruta o transporte por parte del cliente"
+      },
       "APIGateway.Domain.Models.Custom.GeoPoint": {
         "type": "object",
         "properties": {
@@ -1427,6 +2267,1322 @@
         },
         "additionalProperties": false,
         "description": "Class for latitude and longitude"
+      },
+      "APIGateway.Domain.Models.Customer.AdditionalPortfolioInformation": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "customerId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalAdvances": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "totalBouncedChecks": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "totalPastDue": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "totalNotYetDue": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "totalPortfolioBalance": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "securedBalance": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "customer": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Customer"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.Budget": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "customerId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "amount": {
+            "type": "number",
+            "format": "double"
+          },
+          "period": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "month": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "routeId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "budgetTypeId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "customer": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Customer"
+          },
+          "route": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Route"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.Category": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "companyCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "systemValue": {
+            "type": "string",
+            "nullable": true
+          },
+          "systemValueType": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.ChangeStateRequestCustomer": {
+        "type": "object",
+        "properties": {
+          "companyCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "state": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "writeOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.Channel": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "companyCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "systemValue": {
+            "type": "string",
+            "nullable": true
+          },
+          "systemValueType": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.Customer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "personCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "companyCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "firstName": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastName": {
+            "type": "string",
+            "nullable": true
+          },
+          "socialReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "birthdate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "idCard": {
+            "type": "string",
+            "nullable": true
+          },
+          "typeId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "policyId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "totalQuota": {
+            "type": "number",
+            "format": "double"
+          },
+          "usedQuota": {
+            "type": "number",
+            "format": "double"
+          },
+          "availableQuota": {
+            "type": "number",
+            "format": "double"
+          },
+          "maritalStatusCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "isCustomer": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "dateBecameCustomer": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "systemValue": {
+            "type": "string",
+            "nullable": true
+          },
+          "systemValueType": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "tradename": {
+            "type": "string",
+            "nullable": true
+          },
+          "segmentationId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "genderCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "incomeSourceCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "customerId": {
+            "type": "string",
+            "nullable": true
+          },
+          "categoryId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "handleConsignment": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "requiresOrderIdentifier": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "historyId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "originCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "budgets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Budget"
+            },
+            "nullable": true
+          },
+          "category": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Category"
+          },
+          "customerEmails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.CustomerEmail"
+            },
+            "nullable": true
+          },
+          "customerEstablishments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.CustomerEstablishment"
+            },
+            "nullable": true
+          },
+          "customerGoals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.CustomerGoal"
+            },
+            "nullable": true
+          },
+          "customerLocations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.CustomerLocation"
+            },
+            "nullable": true
+          },
+          "customerPhones": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.CustomerPhone"
+            },
+            "nullable": true
+          },
+          "customerScores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.CustomerScore"
+            },
+            "nullable": true
+          },
+          "customerForms": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.CustomerForm"
+            },
+            "nullable": true
+          },
+          "formContacts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.DynamicForm.FormContact"
+            },
+            "nullable": true
+          },
+          "promotions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.Promotion"
+            },
+            "nullable": true
+          },
+          "policy": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Policy"
+          },
+          "type": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Type"
+          },
+          "orders": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Order.Order"
+            },
+            "nullable": true
+          },
+          "person": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.Person"
+          },
+          "gender": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.Gender"
+          },
+          "maritalStatus": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.MaritalStatus"
+          },
+          "incomeSource": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.IncomeSource"
+          },
+          "segmentation": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Segmentation"
+          },
+          "priceType": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.PriceType"
+          },
+          "portfolios": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Portfolio"
+            },
+            "nullable": true
+          },
+          "verificationCodes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.VerificationCode"
+            },
+            "nullable": true
+          },
+          "syncCustomers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.SyncCustomer"
+            },
+            "nullable": true
+          },
+          "statusId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "status": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.CustomerStatus"
+          },
+          "createdByUserCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "observation": {
+            "type": "string",
+            "nullable": true
+          },
+          "mainPolicyId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "mainPolicy": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.MainPolicy"
+          },
+          "suggestedFrequencies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.SuggestedFrequency"
+            },
+            "nullable": true
+          },
+          "isExists": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "segmentationSystemValue": {
+            "type": "string",
+            "nullable": true
+          },
+          "userName": {
+            "type": "string",
+            "nullable": true
+          },
+          "userRouteNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "customerTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.CustomerType"
+            },
+            "nullable": true
+          },
+          "customerSegmentations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.CustomerSegmentation"
+            },
+            "nullable": true
+          },
+          "consentGranted": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "additionalInformation": {
+            "type": "string",
+            "nullable": true
+          },
+          "customerHabeasData": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.CustomerHabeasDatum"
+            },
+            "nullable": true
+          },
+          "customerObservationsHistories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.CustomerObservationsHistory"
+            },
+            "nullable": true
+          },
+          "additionalPortfolioInformation": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.AdditionalPortfolioInformation"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.CustomerEmail": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "mainEmail": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.CustomerEstablishment": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "establishmentCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "establishmentName": {
+            "type": "string",
+            "nullable": true
+          },
+          "establishmentTypeId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "establishment": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.Establishment"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.CustomerForm": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "formCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "formContactCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.CustomerGoal": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "goalId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "goal": {
+            "type": "number",
+            "format": "double"
+          },
+          "current": {
+            "type": "number",
+            "format": "double"
+          },
+          "goalNavigation": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Goal"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.CustomerHabeasDatum": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "eventId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "customerId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "verificationCodeId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "habeasDatumCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "subscriptionDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "unsubscriptionDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "accept": {
+            "type": "boolean"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "platformCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "channelCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "wayCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "originCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "unsubscriptionReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "customer": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Customer"
+          },
+          "event": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Event"
+          },
+          "verificationCode": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.VerificationCode"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.CustomerLocation": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "locationCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "type": {
+            "type": "string",
+            "description": "E: Delivery address\r\nP: Main Address\r\nD: Default Address"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "locationState": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "newLatitude": {
+            "type": "number",
+            "format": "double"
+          },
+          "newLongitude": {
+            "type": "number",
+            "format": "double"
+          },
+          "tradename": {
+            "type": "string",
+            "nullable": true
+          },
+          "socialReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "idCard": {
+            "type": "string",
+            "nullable": true
+          },
+          "isNew": {
+            "type": "boolean"
+          },
+          "isEditGeo": {
+            "type": "boolean"
+          },
+          "isEdit": {
+            "type": "boolean"
+          },
+          "location": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.Location"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.CustomerObservationsHistory": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "customerId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "roleCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "observations": {
+            "type": "string",
+            "nullable": true
+          },
+          "previousStatusId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "newStatusId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "userName": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.CustomerPhone": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.CustomerScore": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "scoreId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "moduleCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "score": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Score"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.CustomerSegmentation": {
+        "type": "object",
+        "properties": {
+          "segmentationId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "customerId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "active": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "segmentation": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Segmentation"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.CustomerStatus": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "companyCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "etiqueta": {
+            "type": "string",
+            "nullable": true
+          },
+          "mainCustomerStatusId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "customers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Customer"
+            },
+            "nullable": true
+          },
+          "order": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.CustomerType": {
+        "type": "object",
+        "properties": {
+          "typeId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "customerId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "portfolioCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "portfolioTypeCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "companyCode": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.Event": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.FrequencyType": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "suggestedFrequencies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.SuggestedFrequency"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.Goal": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "goalTypeId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "companyCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "customerGoals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.CustomerGoal"
+            },
+            "nullable": true
+          },
+          "goalType": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.GoalType"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.GoalType": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.MainPolicy": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "customers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Customer"
+            },
+            "nullable": true
+          },
+          "policies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Policy"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
       },
       "APIGateway.Domain.Models.Customer.PartialPayment": {
         "type": "object",
@@ -1898,6 +4054,73 @@
         },
         "additionalProperties": false
       },
+      "APIGateway.Domain.Models.Customer.Policy": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "companyCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "applyConsignment": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "order": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "systemValue": {
+            "type": "string",
+            "nullable": true
+          },
+          "systemValueType": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "mainPolicyId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "mainPolicy": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.MainPolicy"
+          }
+        },
+        "additionalProperties": false
+      },
       "APIGateway.Domain.Models.Customer.Portfolio": {
         "type": "object",
         "properties": {
@@ -2057,6 +4280,2422 @@
         },
         "additionalProperties": false
       },
+      "APIGateway.Domain.Models.Customer.Route": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "companyCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "systemValue": {
+            "type": "string",
+            "nullable": true
+          },
+          "systemValueType": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "totalBudget": {
+            "type": "number",
+            "format": "double"
+          },
+          "budgetAchieved": {
+            "type": "number",
+            "format": "double"
+          },
+          "routeGoals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.RouteGoal"
+            },
+            "nullable": true
+          },
+          "userRoutes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.UserRoute"
+            },
+            "nullable": true
+          },
+          "locationCode": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.RouteGoal": {
+        "type": "object",
+        "properties": {
+          "routeId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "goalId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "goal": {
+            "type": "number",
+            "format": "double"
+          },
+          "current": {
+            "type": "number",
+            "format": "double"
+          },
+          "goalNavigation": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Goal"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.Score": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "companyCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "moduleCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "colorCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "level": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "customerScores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.CustomerScore"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.Segmentation": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "companyCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "channelId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "systemValue": {
+            "type": "string",
+            "nullable": true
+          },
+          "systemValueType": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "channel": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Channel"
+          },
+          "portfolioName": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.SuggestedFrequency": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "frequencyTypeId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "customerId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "visitDay": {
+            "type": "string",
+            "nullable": true
+          },
+          "customer": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Customer"
+          },
+          "frequencyType": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.FrequencyType"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.SyncCustomer": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "microserviceCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "sync": {
+            "type": "boolean"
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.Type": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "companyCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "selectable": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.UserRoute": {
+        "type": "object",
+        "properties": {
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "routeId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "route": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Route"
+          },
+          "user": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Auth.User"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Customer.VerificationCode": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "customerId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "expireDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "shippingType": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "customer": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Customer"
+          },
+          "lifetime": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.DynamicForm.Answer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fieldId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "formContactId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "optionId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "fileCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "value": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "formContact": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.DynamicForm.FormContact"
+          },
+          "option": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.Option"
+          },
+          "resourceCode": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.DynamicForm.FormContact": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "contactTypeId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "formId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "contactCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "environment": {
+            "type": "string"
+          },
+          "finished": {
+            "type": "boolean"
+          },
+          "emailSent": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "verificationValue": {
+            "type": "string",
+            "nullable": true
+          },
+          "score": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "resourceCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "answers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.DynamicForm.Answer"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.Brand": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "logoUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "companyCode": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.Category": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lineId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "mainCategoryId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "systemValue": {
+            "type": "string",
+            "nullable": true
+          },
+          "mainCategory": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.MainCategory"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.Characteristic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "systemValue": {
+            "type": "string",
+            "nullable": true
+          },
+          "categoryId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "characteristicTypeId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "category": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.Category"
+          },
+          "characteristicType": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.CharacteristicType"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.CharacteristicType": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "icon": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.CustomerProductException": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "productId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "customerCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "companyCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.CustomerPromotion": {
+        "type": "object",
+        "properties": {
+          "customerCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "promotionId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "promotion": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.Promotion"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.CustomerTypePriceType": {
+        "type": "object",
+        "properties": {
+          "customerTypeCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "priceTypeId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "priceType": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.PriceType"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.FeeOption": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "feeTypeId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "feeType": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.FeeType"
+          },
+          "systemValue": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.FeeType": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "companyCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "feeOptions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.FeeOption"
+            },
+            "nullable": true
+          },
+          "finalValue": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "additionalFeeSystemValue": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.ImageType": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "productImages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.ProductImage"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.MainCategory": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "mainLineId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "parentId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "mainLine": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.MainLine"
+          },
+          "parent": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.MainCategory"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.MainLine": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.MeasurementUnit": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "symbol": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "systemValue": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.Option": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "characteristicId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "characteristic": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.Characteristic"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.Origin": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.Price": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "priceTypeId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "profitPercentage": {
+            "type": "number",
+            "format": "double"
+          },
+          "price1": {
+            "type": "number",
+            "description": "Autocalculate field",
+            "format": "double"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "priceCalculationTypeId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "customerCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "applyAll": {
+            "type": "boolean"
+          },
+          "basePrice": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "priceCalculationType": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.PriceCalculationType"
+          },
+          "priceType": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.PriceType"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.PriceCalculationType": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "createDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "defaultStatus": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.PriceType": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "systemValue": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "companyCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "portfolioTypeId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "portfolioId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "customerTypePriceTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.CustomerTypePriceType"
+            },
+            "nullable": true
+          },
+          "productDiscounts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.ProductDiscount"
+            },
+            "nullable": true
+          },
+          "selectable": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.PriceTypePromotion": {
+        "type": "object",
+        "properties": {
+          "priceTypeId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "promotionId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.Product": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "brandId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "categoryId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "measurementUnitId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "sku": {
+            "type": "string",
+            "nullable": true
+          },
+          "companyCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "measurementUnitQuantity": {
+            "type": "number",
+            "format": "double"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "manageInventory": {
+            "type": "boolean"
+          },
+          "type": {
+            "type": "string",
+            "description": "N: Normal\r\nC: Combo\r\nP: Promotion"
+          },
+          "originId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "unitsPerBox": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "minSaleQuantity": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "brand": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.Brand"
+          },
+          "category": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.Category"
+          },
+          "systemValue": {
+            "type": "string",
+            "nullable": true
+          },
+          "systemValueType": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "measurementUnit": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.MeasurementUnit"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.Origin"
+          },
+          "prices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.Price"
+            },
+            "nullable": true
+          },
+          "productCharacteristics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.ProductCharacteristic"
+            },
+            "nullable": true
+          },
+          "productDiscounts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.ProductDiscount"
+            },
+            "nullable": true
+          },
+          "productImages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.ProductImage"
+            },
+            "nullable": true
+          },
+          "productSuppliers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.ProductSupplier"
+            },
+            "nullable": true
+          },
+          "productTaxes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.ProductTax"
+            },
+            "nullable": true
+          },
+          "stocks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.Stock"
+            },
+            "nullable": true
+          },
+          "customerProductExceptions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.CustomerProductException"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.ProductCharacteristic": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "characteristicId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "optionId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "value": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "characteristic": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.Characteristic"
+          },
+          "option": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.Option"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.ProductDiscount": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "productId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "priceTypeId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "percentage": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "value": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "customerCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "priceType": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.PriceType"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.ProductImage": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fileCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "imageTypeId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "url": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "imageType": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.ImageType"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.ProductPromotion": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "promotionId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "quantity": {
+            "type": "number",
+            "format": "double"
+          },
+          "product": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.Product"
+          },
+          "promotion": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.Promotion"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.ProductSupplier": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "supplierCode": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.ProductTax": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "productId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "taxId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "percentage": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "value": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "tax": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.Tax"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.Promotion": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "companyCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "discount": {
+            "type": "number",
+            "format": "double"
+          },
+          "discountType": {
+            "type": "string",
+            "description": "P: Percentage\r\nF: Fixed Quantity"
+          },
+          "appliesAll": {
+            "type": "boolean"
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "customerPromotions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.CustomerPromotion"
+            },
+            "nullable": true
+          },
+          "priceTypePromotions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.PriceTypePromotion"
+            },
+            "nullable": true
+          },
+          "productPromotions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.ProductPromotion"
+            },
+            "nullable": true
+          },
+          "promotionImages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.PromotionImage"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.PromotionImage": {
+        "type": "object",
+        "properties": {
+          "promotionId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fileCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "imageTypeId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "url": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.Stock": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "establishmentCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "quantity": {
+            "type": "number",
+            "format": "double"
+          },
+          "cost": {
+            "type": "number",
+            "format": "double"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reservedQuantity": {
+            "type": "number",
+            "format": "double"
+          },
+          "establishment": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.Establishment"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Inventory.Tax": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "percentage": {
+            "type": "number",
+            "format": "double"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Order.Detail": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "productCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "quantity": {
+            "type": "number",
+            "format": "double"
+          },
+          "unitCost": {
+            "type": "number",
+            "format": "double"
+          },
+          "total": {
+            "type": "number",
+            "format": "double"
+          },
+          "termFee": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "insuranceFee": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "transportFee": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "appliedFees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.FeeType"
+            },
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "product": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.Product"
+          },
+          "productDetailDiscounts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Order.ProductDetailDiscount"
+            },
+            "nullable": true
+          },
+          "productDetailTaxes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Order.ProductDetailTax"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Order.Order": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "stateId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "companyCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "customerCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "customerTradename": {
+            "type": "string",
+            "nullable": true
+          },
+          "originCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "total": {
+            "type": "number",
+            "format": "double"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "establishmentCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "outOfStock": {
+            "type": "boolean"
+          },
+          "routeCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "saleEstablishmentCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "customerLocationCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "channelCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "microserviceCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "systemValue": {
+            "type": "string",
+            "nullable": true
+          },
+          "generatedByUserCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "observation": {
+            "type": "string",
+            "nullable": true
+          },
+          "emissionPointCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "typeId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "orderIdentifier": {
+            "type": "string",
+            "nullable": true
+          },
+          "sequence": {
+            "type": "string",
+            "nullable": true
+          },
+          "isSent": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "customerPolicyCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "customerOrderIdentifier": {
+            "type": "string",
+            "description": "Contains the customer's own purchase order number if required. If not required by the customer, this field remains empty.",
+            "nullable": true
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Order.Detail"
+            },
+            "nullable": true
+          },
+          "orderDocuments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Order.OrderDocument"
+            },
+            "nullable": true
+          },
+          "state": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Order.State"
+          },
+          "establishment": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.Establishment"
+          },
+          "saleEstablishment": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.Establishment"
+          },
+          "customer": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Customer"
+          },
+          "microserviceOrigin": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.MicroserviceOrigin"
+          },
+          "microserviceChannel": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.MicroserviceChannel"
+          },
+          "equivalenceDatum": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.EquivalenceDatum"
+          },
+          "generatedByUser": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Auth.User"
+          },
+          "emissionPoint": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.Establishment"
+          },
+          "customerPolicy": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Policy"
+          },
+          "customerLocation": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.Location"
+          },
+          "route": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Route"
+          },
+          "finalTransportType": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.TransportType"
+          },
+          "finalPriceType": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Inventory.PriceType"
+          },
+          "orderRequiresVerification": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Order.OrderDocument": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "orderId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "documentNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "total": {
+            "type": "number",
+            "format": "double"
+          },
+          "issueDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "documentTypeId": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Order.ProductDetailDiscount": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "productCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "discountCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "percentage": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "total": {
+            "type": "number",
+            "format": "double"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "value": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Order.ProductDetailTax": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "productCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "taxCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "percentage": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "total": {
+            "type": "number",
+            "format": "double"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "value": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Order.State": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "orders": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/APIGateway.Domain.Models.Order.Order"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "ConfigMicroservice.Domain.Models.CompanyAccountRequest": {
         "type": "object",
         "properties": {
@@ -2129,11 +6768,23 @@
   },
   "tags": [
     {
+      "name": "AdditionalPortfolioInformation",
+      "description": "Additional portfolio information provides details on a client’s holdings, such as the total value of checks not yet due, overdue checks, total debt, total insured amount, etc."
+    },
+    {
       "name": "Payment",
       "description": "Payments management\n\nThis service allows you to record and view payments. \n            It is mainly userd by mobile app. It is not part of the integration"
     },
     {
       "name": "PaymentMethod"
+    },
+    {
+      "name": "Portfolio",
+      "description": "Client portfolio information, including invoices or other portfolio-related documents; each invoice or document may have associated installments if it is paid in multiple stages."
+    },
+    {
+      "name": "PortfolioInstallment",
+      "description": "\"Installment\" refers to the individual payments associated with an invoice or document. An installment is considered paid if the amount due and the payment made are equal."
     },
     {
       "name": "CompanyAccount"
