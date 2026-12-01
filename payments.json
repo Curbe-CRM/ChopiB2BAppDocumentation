@@ -780,10 +780,238 @@
           }
         }
       }
+    },
+    "/api/v1/user/create": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Create a user.",
+        "description": "Creates or updates the associated employee and assigns the specified roles.\r\nAt least one role is required. The company is taken from the request context.\r\nRequires Bearer authentication, X-Company-Code and the user creation permission.\r\nExample body (replace all illustrative values with valid integration data):\r\n```\r\n{\r\n  \"email\": \"usuario@example.com\",\r\n  \"password\": \"{{newPassword}}\",\r\n  \"person\": {\r\n    \"documentTypeId\": 1,\r\n    \"idCard\": \"DOCUMENTO_EJEMPLO\",\r\n    \"firstName\": \"Nombre\",\r\n    \"lastName\": \"Apellido\"\r\n  },\r\n  \"roles\": [{ \"id\": 1 }]\r\n}\r\n```\r\nOptional integration fields include establishmentsIds and positionsIds.\r\nSupply systemValue and systemValueType together for an external identifier,\r\nwith the appropriate X-Microservice-Code header.\r\nDo not send dates or expanded related entities. Additional validation is\r\ndelegated to the authentication and configuration services.",
+        "parameters": [
+          {
+            "name": "edit_establishment",
+            "in": "query",
+            "description": "Whether to update employee and user establishments.",
+            "style": "form",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "User, person and role information.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Auth.User"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Auth.User"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Auth.User"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/user/change-password": {
+      "put": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Change the current user's password.",
+        "description": "The user is identified from the authenticated request. The current and new passwords\r\nare forwarded to the authentication service.\r\nRequires Bearer authentication. This operation does not use oobCode.\r\nExample body (resolve password placeholders securely; never publish real passwords):\r\n```\r\n{\r\n  \"currentPassword\": \"{{currentPassword}}\",\r\n  \"password\": \"{{newPassword}}\"\r\n}\r\n```",
+        "requestBody": {
+          "description": "Current and new passwords.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.API.DTOs.Request.Auth.ChangePasswordRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.API.DTOs.Request.Auth.ChangePasswordRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.API.DTOs.Request.Auth.ChangePasswordRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/user/get/{code}": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Get a user by code.",
+        "description": "Requires Bearer authentication. Pass the target user's code in the URL;\r\ndo not send a request body. The response may include the associated person.",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "description": "Code of the user to retrieve.",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/user/update": {
+      "put": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Update a user.",
+        "description": "The user code in the request identifies the user to update. The modifying user and\r\ncompany are taken from the authenticated request context. If person information is\r\nsupplied, it is created or updated according to the supplied person code.\r\nRequires Bearer authentication and X-Company-Code.\r\nIllustrative body for updating an existing person (use the current valid IDs):\r\n```\r\n{\r\n  \"code\": \"{{userCode}}\",\r\n  \"displayName\": \"Nombre Apellido\",\r\n  \"personCode\": \"{{personCode}}\",\r\n  \"person\": {\r\n    \"documentTypeId\": 1,\r\n    \"idCard\": \"DOCUMENTO_EJEMPLO\",\r\n    \"firstName\": \"Nombre\",\r\n    \"lastName\": \"Apellido\"\r\n  },\r\n  \"positionsIds\": [1]\r\n}\r\n```\r\nSupplying person without personCode creates a person. Omitting person causes\r\npersonCode to be forwarded as null; partial-update preservation is not guaranteed.\r\nWhen a person is saved, omitted or empty positionsIds can remove employee assignments.\r\nPreserve the current position IDs unless a change is intended.\r\nOther contract fields include phoneNumber, establishsmentIds (current spelling),\r\nroleIds, systemValue, active and houseGeopoint. Omitted-field behavior and additional\r\nvalidation must be confirmed with the authentication service. Do not send\r\ncreationDate, updateDate or userCode as integration input.",
+        "parameters": [
+          {
+            "name": "company-code",
+            "in": "query",
+            "description": "Accepted query parameter; the current implementation uses the request context instead.",
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "User information to update.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Auth.UpdateUserRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Auth.UpdateUserRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Auth.UpdateUserRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/v1/user/change-disable-by-code/{code}": {
+      "patch": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Change whether a user is disabled.",
+        "description": "Set disable to true to disable the user or false to enable the user.\r\nThe modifying user is taken from the authenticated request.\r\nRequires Bearer authentication. Do not send modifyingUserCode.\r\nExample body:\r\n```\r\n{\r\n  \"disable\": true\r\n}\r\n```",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "description": "Code of the user to update.",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The desired disabled state.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Auth.ChangeDisableRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Auth.ChangeDisableRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/APIGateway.Domain.Models.Auth.ChangeDisableRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "APIGateway.API.DTOs.Request.Auth.ChangePasswordRequest": {
+        "type": "object",
+        "properties": {
+          "oobCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "currentPassword": {
+            "type": "string",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "APIGateway.Domain.Models.Auth.ChangeDisableRequest": {
+        "type": "object",
+        "properties": {
+          "disable": {
+            "type": "boolean"
+          },
+          "modifyingUserCode": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "APIGateway.Domain.Models.Auth.MainRole": {
         "type": "object",
         "properties": {
@@ -900,6 +1128,78 @@
         },
         "additionalProperties": false
       },
+      "APIGateway.Domain.Models.Auth.UpdateUserRequest": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "personCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "displayName": {
+            "type": "string",
+            "nullable": true
+          },
+          "phoneNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "person": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.Person"
+          },
+          "positionsIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "nullable": true
+          },
+          "establishsmentIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "nullable": true
+          },
+          "roleIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "nullable": true
+          },
+          "systemValue": {
+            "type": "string",
+            "nullable": true
+          },
+          "active": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "houseGeopoint": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Custom.GeoPoint"
+          }
+        },
+        "additionalProperties": false
+      },
       "APIGateway.Domain.Models.Auth.User": {
         "type": "object",
         "properties": {
@@ -1005,6 +1305,23 @@
               "type": "string"
             },
             "nullable": true
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "updateDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "userCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "houseGeopoint": {
+            "$ref": "#/components/schemas/APIGateway.Domain.Models.Custom.GeoPoint"
           }
         },
         "additionalProperties": false
@@ -1176,66 +1493,74 @@
         "properties": {
           "id": {
             "type": "integer",
-            "format": "int32"
+            "format": "int32",
+            "readOnly": true
           },
           "code": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "readOnly": true
           },
           "name": {
             "type": "string",
-            "nullable": true
+            "description": "Obtiene o establece el nombre.",
+            "nullable": true,
+            "example": "Cuenta banco del Austro"
           },
           "accountNumber": {
             "type": "string",
-            "nullable": true
+            "description": "The number or identifier accout",
+            "nullable": true,
+            "example": "10110199871"
           },
           "description": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "example": "Cuenta del banco del austro"
           },
           "companyId": {
             "type": "integer",
-            "format": "int32"
+            "format": "int32",
+            "readOnly": true
           },
           "financialInstitutionId": {
             "type": "integer",
             "format": "int32",
-            "nullable": true
+            "nullable": true,
+            "readOnly": true
           },
           "accountTypeId": {
             "type": "integer",
+            "description": "The company account type: 1  AHORROS, 2 CORRIENTE",
             "format": "int32",
-            "nullable": true
+            "nullable": true,
+            "example": 1
           },
           "active": {
             "type": "boolean",
-            "nullable": true
+            "nullable": true,
+            "readOnly": true
           },
           "creationDate": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "readOnly": true
           },
           "updateDate": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "readOnly": true
           },
           "userCode": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "readOnly": true
           },
           "systemValue": {
             "type": "string",
-            "nullable": true
-          },
-          "accountType": {
-            "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.AccountType"
-          },
-          "company": {
-            "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.Company"
-          },
-          "financialInstitution": {
-            "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.FinancialInstitution"
+            "description": "The equivalence code or number from ERP",
+            "nullable": true,
+            "example": "A098HH"
           }
         },
         "additionalProperties": false
@@ -2113,6 +2438,10 @@
           },
           "region": {
             "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.Region"
+          },
+          "politicalDivisionCode": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -2273,68 +2602,86 @@
         "properties": {
           "id": {
             "type": "integer",
-            "format": "int32"
+            "format": "int32",
+            "readOnly": true
           },
           "code": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "readOnly": true
           },
           "customerId": {
             "type": "integer",
-            "format": "int32"
+            "description": "The ID of the client to whom this information belongs",
+            "format": "int32",
+            "example": 1877
           },
           "totalAdvances": {
             "type": "number",
+            "description": "Total amount of advances granted to the customer",
             "format": "double",
-            "nullable": true
+            "nullable": true,
+            "example": 1500
           },
           "totalBouncedChecks": {
             "type": "number",
+            "description": "Total amount of bounced or returned checks associated with the customer",
             "format": "double",
-            "nullable": true
+            "nullable": true,
+            "example": 250
           },
           "totalPastDue": {
             "type": "number",
+            "description": "Total overdue balance past its due date",
             "format": "double",
-            "nullable": true
+            "nullable": true,
+            "example": 420.5
           },
           "totalNotYetDue": {
             "type": "number",
+            "description": "Total current balance not yet due",
             "format": "double",
-            "nullable": true
+            "nullable": true,
+            "example": 3100
           },
           "totalPortfolioBalance": {
             "type": "number",
+            "description": "Total combined balance across the customer's portfolio",
             "format": "double",
-            "nullable": true
+            "nullable": true,
+            "example": 4970.5
           },
           "securedBalance": {
             "type": "number",
+            "description": "Portion of the balance backed by collateral or security",
             "format": "double",
-            "nullable": true
+            "nullable": true,
+            "example": 2500
           },
           "description": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "readOnly": true
           },
           "active": {
             "type": "boolean",
-            "nullable": true
+            "nullable": true,
+            "readOnly": true
           },
           "creationDate": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "readOnly": true
           },
           "updateDate": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "readOnly": true
           },
           "userCode": {
             "type": "string",
-            "nullable": true
-          },
-          "customer": {
-            "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.Customer"
+            "nullable": true,
+            "readOnly": true
           }
         },
         "additionalProperties": false
@@ -2454,28 +2801,36 @@
         "properties": {
           "companyCode": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "readOnly": true
           },
           "userCode": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "readOnly": true
           },
           "code": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "readOnly": true
           },
           "state": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "State (true or false) of this information",
+            "example": true
           },
           "id": {
             "type": "integer",
+            "description": "Additional information Id",
             "format": "int32",
-            "nullable": true
+            "nullable": true,
+            "example": 123
           },
           "isActive": {
             "type": "integer",
             "format": "int32",
             "nullable": true,
+            "readOnly": true,
             "writeOnly": true
           }
         },
@@ -2612,6 +2967,10 @@
             "nullable": true
           },
           "isCustomer": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "isDirectProspect": {
             "type": "boolean",
             "nullable": true
           },
@@ -3683,6 +4042,9 @@
             "type": "string",
             "nullable": true
           },
+          "active": {
+            "type": "boolean"
+          },
           "file": {
             "type": "string",
             "format": "binary",
@@ -3870,7 +4232,7 @@
             "type": "string",
             "nullable": true
           },
-          "closingFormId": {
+          "collectionFormId": {
             "type": "integer",
             "format": "int32",
             "nullable": true
@@ -4126,90 +4488,109 @@
         "properties": {
           "id": {
             "type": "integer",
-            "format": "int32"
+            "format": "int32",
+            "readOnly": true
           },
           "code": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "readOnly": true
           },
           "customerId": {
             "type": "integer",
-            "format": "int32"
+            "format": "int32",
+            "example": 231
           },
           "companyCode": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "readOnly": true
           },
           "voucherNumber": {
             "type": "string",
-            "nullable": true
+            "description": "The document number or an identifier code",
+            "nullable": true,
+            "example": "FA-001-001987"
           },
           "issueDate": {
             "type": "string",
-            "format": "date-time"
+            "description": "the issue date",
+            "format": "date-time",
+            "example": "2026-07-23"
           },
           "startDate": {
             "type": "string",
+            "description": "The start date",
             "format": "date-time",
-            "nullable": true
+            "nullable": true,
+            "example": "2026-07-23"
           },
           "endDate": {
             "type": "string",
+            "description": "The date when this document expires",
             "format": "date-time",
-            "nullable": true
+            "nullable": true,
+            "example": "2026-09-12"
           },
           "initialAmount": {
             "type": "number",
-            "format": "double"
+            "description": "Amount of this document",
+            "format": "double",
+            "example": 500
           },
           "payment": {
             "type": "number",
-            "format": "double"
+            "description": "The paid value",
+            "format": "double",
+            "example": 200
           },
           "paymentNumber": {
             "type": "integer",
-            "format": "int32"
+            "description": "Payment number",
+            "format": "int32",
+            "example": 1
           },
           "daysPastDue": {
             "type": "integer",
-            "format": "int32"
+            "format": "int32",
+            "readOnly": true
           },
           "balance": {
             "type": "number",
-            "format": "double"
+            "format": "double",
+            "readOnly": true
           },
           "creationDate": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "readOnly": true
           },
           "updateDate": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "readOnly": true
           },
           "userCode": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "readOnly": true
           },
           "active": {
             "type": "boolean",
-            "nullable": true
+            "nullable": true,
+            "readOnly": true
           },
           "portfolioTypeId": {
             "type": "integer",
             "format": "int32",
-            "nullable": true
-          },
-          "portfolioInstallments": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/APIGateway.Domain.Models.Customer.PortfolioInstallment"
-            },
-            "nullable": true
+            "nullable": true,
+            "readOnly": true
           },
           "backedAmount": {
             "type": "number",
             "format": "double",
-            "nullable": true
+            "nullable": true,
+            "readOnly": true
           }
         },
         "additionalProperties": false
@@ -4466,6 +4847,10 @@
           },
           "active": {
             "type": "boolean"
+          },
+          "selectable": {
+            "type": "boolean",
+            "nullable": true
           },
           "creationDate": {
             "type": "string",
@@ -6788,6 +7173,9 @@
     },
     {
       "name": "CompanyAccount"
+    },
+    {
+      "name": "User"
     }
   ]
 }
