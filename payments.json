@@ -6598,6 +6598,11 @@
           },
           "establishment": {
             "$ref": "#/components/schemas/APIGateway.Domain.Models.Config.Establishment"
+          },
+          "erpReservedQuantity": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
           }
         },
         "additionalProperties": false
